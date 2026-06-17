@@ -25,7 +25,10 @@ app.use("/api/v1/users", userRoutes);
 
 const start = async () => {
     try {
-        const connectionDb = await mongoose.connect("mongodb://localhost:27017/collegeapnavideocall");
+        // process.env.MONGO_URI ka use karein taaki cloud URL use ho sake
+        const dbUrl = process.env.MONGO_URI || "mongodb://localhost:27017/collegeapnavideocall";
+        
+        const connectionDb = await mongoose.connect(dbUrl);
 
         console.log(`MongoDB connected: ${connectionDb.connection.host}`);
 
